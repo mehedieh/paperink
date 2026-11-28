@@ -1,0 +1,145 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Italic /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R] /Count 4 >>
+endobj
+5 0 obj
+<< /Length 237 >>
+stream
+0.1 0.1 0.1 rg 0.4 w 0.2 0.2 0.2 RG
+BT /F2 26 Tf 122.4 430.0 Td (The Paper Primer) Tj ET
+BT /F1 12 Tf 156.6 400.0 Td (A sample PDF for PAPER) Tj ET
+BT /F1 10 Tf 99.0 120.0 Td (Original text, dedicated to the public domain \(CC0\).) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 432 648] /Contents 5 0 R /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> >>
+endobj
+7 0 obj
+<< /Length 1097 >>
+stream
+0.1 0.1 0.1 rg 0.4 w 0.2 0.2 0.2 RG
+BT /F2 16 Tf 54.0 560.0 Td (1. Why paper still matters) Tj ET
+BT /F1 11 Tf 54.0 528.0 Td (Paper is quiet. It does not light up, it does not ask for) Tj ET
+BT /F1 11 Tf 54.0 512.0 Td (anything, and it is never out of battery. A reader holding a) Tj ET
+BT /F1 11 Tf 54.0 496.0 Td (paperback can see at a glance how far they have come and how far) Tj ET
+BT /F1 11 Tf 54.0 480.0 Td (there is to go.) Tj ET
+BT /F1 11 Tf 54.0 456.0 Td (A good reading app should borrow those qualities: a calm page,) Tj ET
+BT /F1 11 Tf 54.0 440.0 Td (comfortable type, generous margins, and controls that appear) Tj ET
+BT /F1 11 Tf 54.0 424.0 Td (only when they are wanted. Everything else is a distraction.) Tj ET
+BT /F1 11 Tf 54.0 400.0 Td (Try the reader on this page. Long-press a word to select it,) Tj ET
+BT /F1 11 Tf 54.0 384.0 Td (drag to extend the selection, and choose a highlight colour.) Tj ET
+BT /F1 11 Tf 54.0 368.0 Td (Search for the word margin and the results will point to the) Tj ET
+BT /F1 11 Tf 54.0 352.0 Td (exact lines.) Tj ET
+BT /F1 9 Tf 212.0 36 Td (1) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 432 648] /Contents 7 0 R /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 938 >>
+stream
+0.1 0.1 0.1 rg 0.4 w 0.2 0.2 0.2 RG
+BT /F2 16 Tf 54.0 560.0 Td (2. Measures and margins) Tj ET
+BT /F1 11 Tf 54.0 528.0 Td (The measure is the length of a line of text. Typographers) Tj ET
+BT /F1 11 Tf 54.0 512.0 Td (usually aim for about 60 to 75 characters, including spaces.) Tj ET
+BT /F1 11 Tf 54.0 496.0 Td (Shorter lines feel choppy; longer lines make it hard for the eye) Tj ET
+BT /F1 11 Tf 54.0 480.0 Td (to return to the start of the next line. The margin is the white) Tj ET
+BT /F1 11 Tf 54.0 464.0 Td (space that frames the text block on the page.) Tj ET
+BT /F1 11 Tf 54.0 440.0 Td (PDF pages keep their original layout, so the measure and margins) Tj ET
+BT /F1 11 Tf 54.0 424.0 Td (are the ones the publisher chose. Zoom with two fingers or) Tj ET
+BT /F1 11 Tf 54.0 408.0 Td (double-tap, and switch between single pages, spreads and) Tj ET
+BT /F1 11 Tf 54.0 392.0 Td (continuous scroll.) Tj ET
+BT /F1 9 Tf 212.0 36 Td (2) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 432 648] /Contents 9 0 R /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 1021 >>
+stream
+0.1 0.1 0.1 rg 0.4 w 0.2 0.2 0.2 RG
+BT /F2 16 Tf 54.0 560.0 Td (3. A table and a formula) Tj ET
+BT /F1 11 Tf 54.0 528.0 Td (Tables and formulas in PDFs are drawn exactly as published,) Tj ET
+BT /F1 11 Tf 54.0 512.0 Td (because the page is rendered rather than reflowed. Below is a) Tj ET
+BT /F1 11 Tf 54.0 496.0 Td (small table drawn with lines, followed by a formula set in text.) Tj ET
+BT /F2 11 Tf 62.0 447.0 Td (Setting) Tj ET
+BT /F2 11 Tf 200.0 447.0 Td (Effect) Tj ET
+BT /F1 11 Tf 62.0 425.0 Td (Single page) Tj ET
+BT /F1 11 Tf 200.0 425.0 Td (One page at a time) Tj ET
+BT /F1 11 Tf 62.0 403.0 Td (Two-page spread) Tj ET
+BT /F1 11 Tf 200.0 403.0 Td (Facing pages, like a book) Tj ET
+BT /F1 11 Tf 62.0 381.0 Td (Continuous) Tj ET
+BT /F1 11 Tf 200.0 381.0 Td (Scroll through every page) Tj ET
+BT /F3 13 Tf 54.0 334.0 Td (Area of a circle:  A = pi r≤) Tj ET
+54 440 m 378 440 l S
+54 418 m 378 418 l S
+54 396 m 378 396 l S
+54 374 m 378 374 l S
+54 462 m 378 462 l S
+192 462 m 192 374 l S
+BT /F1 9 Tf 212.0 36 Td (3) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 432 648] /Contents 11 0 R /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> >>
+endobj
+13 0 obj
+<< /Type /Outlines /First 14 0 R /Last 17 0 R /Count 4 >>
+endobj
+14 0 obj
+<< /Title (Title) /Parent 13 0 R /Dest [6 0 R /Fit] /Next 15 0 R >>
+endobj
+15 0 obj
+<< /Title (1. Why paper still matters) /Parent 13 0 R /Dest [8 0 R /Fit] /Prev 14 0 R /Next 16 0 R >>
+endobj
+16 0 obj
+<< /Title (2. Measures and margins) /Parent 13 0 R /Dest [10 0 R /Fit] /Prev 15 0 R /Next 17 0 R >>
+endobj
+17 0 obj
+<< /Title (3. A table and a formula) /Parent 13 0 R /Dest [12 0 R /Fit] /Prev 16 0 R >>
+endobj
+18 0 obj
+<< /Title (The Paper Primer) /Author (PAPER Sample Texts) /Creator (PAPER sample generator) >>
+endobj
+19 0 obj
+<< /Type /Catalog /Pages 4 0 R /Outlines 13 0 R /PageMode /UseOutlines >>
+endobj
+xref
+0 20
+0000000000 65535 f 
+0000000015 00000 n 
+0000000114 00000 n 
+0000000212 00000 n 
+0000000312 00000 n 
+0000000389 00000 n 
+0000000677 00000 n 
+0000000823 00000 n 
+0000001972 00000 n 
+0000002118 00000 n 
+0000003107 00000 n 
+0000003254 00000 n 
+0000004328 00000 n 
+0000004476 00000 n 
+0000004550 00000 n 
+0000004634 00000 n 
+0000004752 00000 n 
+0000004868 00000 n 
+0000004972 00000 n 
+0000005083 00000 n 
+trailer
+<< /Size 20 /Root 19 0 R /Info 18 0 R >>
+startxref
+5173
+%%EOF

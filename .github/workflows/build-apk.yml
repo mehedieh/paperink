@@ -1,0 +1,116 @@
+# Builds the PAPER Android app (Capacitor) on every push and signs it with your release key.
+# Download the APK from: Actions ▸ latest run ▸ Artifacts, or from the Releases page.
+name: Build APK
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write # only used to attach the APK to a GitHub Release
+
+concurrency:
+  group: apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HAS_KEY: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && secrets.ANDROID_KEYSTORE_PASSWORD != '' }}
+      VERSION: 1.0.${{ github.run_number }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Capacitor
+        run: npm install --no-audit --no-fund
+
+      - name: Create the Android project
+        run: npx cap add android
+
+      - name: Generate app icon and splash screen
+        run: npx capacitor-assets generate --android
+
+      - name: Set version ${{ env.VERSION }}
+        run: |
+          sed -i -E "s/versionCode [0-9]+/versionCode ${{ github.run_number }}/" android/app/build.gradle
+          sed -i -E "s/versionName \"[^\"]*\"/versionName \"${VERSION}\"/" android/app/build.gradle
+          grep -E "versionCode|versionName" android/app/build.gradle
+
+      - name: Copy the web app into Android
+        run: npx cap sync android
+
+      - name: Build release APK
+        if: env.HAS_KEY == 'true'
+        working-directory: android
+        run: ./gradlew --no-daemon assembleRelease
+
+      - name: Sign release APK
+        if: env.HAS_KEY == 'true'
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          echo "Using build-tools: $BT"
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          mkdir -p dist
+          "$BT/zipalign" -p -f 4 android/app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/aligned.apk"
+          "$BT/apksigner" sign \
+            --ks "$RUNNER_TEMP/release.jks" \
+            --ks-key-alias "${KEY_ALIAS:-paper}" \
+            --ks-pass env:KS_PASS \
+            --key-pass env:KS_PASS \
+            --out "dist/PAPER-${VERSION}.apk" \
+            "$RUNNER_TEMP/aligned.apk"
+          "$BT/apksigner" verify --print-certs "dist/PAPER-${VERSION}.apk"
+          rm -f "$RUNNER_TEMP/release.jks"
+
+      # Without a release key, build a debug APK so you can still test. A debug APK is signed with a
+      # throwaway key that changes on every run, so Android will refuse to install it over an earlier one
+      # (uninstall first). Add the signing secrets to get stable, updatable builds.
+      - name: Build debug APK (no signing key set up yet)
+        if: env.HAS_KEY != 'true'
+        working-directory: android
+        run: |
+          echo "::warning::No signing key found in repository secrets. Building a DEBUG APK. Run the 'Create signing key' workflow once, then add the three secrets (see README)."
+          ./gradlew --no-daemon assembleDebug
+          mkdir -p ../dist
+          cp app/build/outputs/apk/debug/app-debug.apk "../dist/PAPER-${VERSION}-debug.apk"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PAPER-${{ env.VERSION }}
+          path: dist/*.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish to Releases (signed builds from main)
+        if: env.HAS_KEY == 'true' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v${VERSION}" dist/*.apk \
+            --title "PAPER ${VERSION}" \
+            --notes "Built from ${GITHUB_SHA::7} by run #${{ github.run_number }}." \
+            --target "$GITHUB_SHA"

@@ -1,0 +1,63 @@
+# Run ONCE (Actions ▸ Create signing key ▸ Run workflow) to make the key that signs every PAPER build.
+# The key is offered as a download for 1 day only. Keep the repository PRIVATE: anyone who can download
+# this artifact could sign apps as you. The workflow refuses to run in a public repository.
+name: Create signing key
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refuse-public:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "::error::This repository is public. Make it private (Settings ▸ General ▸ Danger Zone ▸ Change visibility), then run this workflow again."
+          exit 1
+
+  create:
+    if: ${{ github.event.repository.private }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up Java (for keytool)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Generate key
+        run: |
+          PASS="$(openssl rand -base64 32 | tr -dc 'A-Za-z0-9' | head -c 24)"
+          echo "::add-mask::$PASS"
+          keytool -genkeypair -noprompt \
+            -keystore paper-release.jks -storetype PKCS12 \
+            -alias paper -keyalg RSA -keysize 4096 -validity 10000 \
+            -storepass "$PASS" -keypass "$PASS" \
+            -dname "CN=PAPER, O=PAPERINK"
+          mkdir key
+          cp paper-release.jks key/
+          base64 -w0 paper-release.jks > key/ANDROID_KEYSTORE_BASE64.txt
+          printf '%s' "$PASS" > key/ANDROID_KEYSTORE_PASSWORD.txt
+          printf 'paper' > key/ANDROID_KEY_ALIAS.txt
+          cat > key/README.txt <<'EOF'
+          Add these three repository secrets (Settings > Secrets and variables > Actions > New repository secret):
+
+            ANDROID_KEYSTORE_BASE64   = the whole contents of ANDROID_KEYSTORE_BASE64.txt
+            ANDROID_KEYSTORE_PASSWORD = the contents of ANDROID_KEYSTORE_PASSWORD.txt
+            ANDROID_KEY_ALIAS         = paper
+
+          Then keep paper-release.jks and the password somewhere safe (e.g. a password manager).
+          If you lose them, future builds cannot update the installed app; you would have to uninstall it,
+          which deletes the books stored inside it.
+          EOF
+          rm paper-release.jks
+
+      - name: Offer the key for download (1 day)
+        uses: actions/upload-artifact@v4
+        with:
+          name: PAPER-signing-key-DOWNLOAD-AND-DELETE
+          path: key/
+          retention-days: 1
