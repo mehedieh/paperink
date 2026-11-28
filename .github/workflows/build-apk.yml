@@ -37,8 +37,13 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v4
+      # GitHub's ubuntu-latest runners ship with the Android SDK (ANDROID_HOME is preset),
+      # so no setup action is needed. This step just shows what's there.
+      - name: Check Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          test -d "$ANDROID_HOME" || { echo "::error::Android SDK not found on this runner"; exit 1; }
+          ls "$ANDROID_HOME/build-tools" | tail -3
 
       - name: Install Capacitor
         run: npm install --no-audit --no-fund
