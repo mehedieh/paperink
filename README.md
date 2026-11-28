@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.png" alt="PAPER — a calm, paper-like reader for PDF and EPUB" width="100%">
+  <img src="social-banner.png" alt="PAPER — a calm, paper-like reader for PDF and EPUB" width="100%">
 </p>
 
 <h1 align="center">PAPER</h1>
