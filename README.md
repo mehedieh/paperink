@@ -1,66 +1,75 @@
-# PAPER (paperink)
+<p align="center">
+  <img src="docs/banner.png" alt="PAPER — a calm, paper-like reader for PDF and EPUB" width="100%">
+</p>
 
-A calm, paper-like reader for PDF and EPUB. It's a web app in `www/`, wrapped as an Android app with
-[Capacitor](https://capacitorjs.com). GitHub Actions builds and signs the APK on every push. You don't need
-Android Studio.
+<h1 align="center">PAPER</h1>
 
-## One-time setup
+<p align="center">
+  <b>A calm, paper-like reader for PDF and EPUB.</b><br>
+  Careful typography, proper Bangla, and nothing on the page but the text.
+</p>
 
-1. **Create a private repository** on GitHub (for example `paperink`). Keep it **private**: the signing
-   key workflow refuses to run in a public repository.
-2. **Upload everything in this folder**, including the hidden `.github` folder, then commit to `main`.
-   (In the web uploader, drag the folder contents in. On a Mac, press Cmd+Shift+. to show hidden folders.)
-3. **Create your signing key:** open **Actions ▸ Create signing key ▸ Run workflow**. When it finishes,
-   download the `PAPER-signing-key-…` artifact and unzip it.
-4. **Add three secrets:** go to **Settings ▸ Secrets and variables ▸ Actions ▸ New repository secret**.
+<p align="center">
+  <a href="../../releases/latest"><img alt="Download APK" src="https://img.shields.io/badge/Download-APK-171717?style=for-the-badge&logo=android&logoColor=white"></a>
+  <img alt="License: GPL-3.0" src="https://img.shields.io/badge/License-GPL--3.0-858585?style=for-the-badge">
+  <img alt="Offline, no ads" src="https://img.shields.io/badge/Offline-No%20ads-F1EFE8?style=for-the-badge&labelColor=858585">
+</p>
 
-   | Name | Value |
-   |---|---|
-   | `ANDROID_KEYSTORE_BASE64` | the whole contents of `ANDROID_KEYSTORE_BASE64.txt` |
-   | `ANDROID_KEYSTORE_PASSWORD` | the contents of `ANDROID_KEYSTORE_PASSWORD.txt` |
-   | `ANDROID_KEY_ALIAS` | `paper` |
+---
 
-   Save `paper-release.jks` and the password in a safe place, then delete the artifact from the run page.
-   **If the key is lost, later builds can't update the installed app.** You'd have to uninstall it,
-   and that deletes the books stored inside it.
-5. **Build:** open **Actions ▸ Build APK ▸ Run workflow**, or push any change.
+## Why PAPER
 
-## Getting the APK
+Most reading apps feel like apps. PAPER is meant to feel like a paperback: warm paper tones, wide margins,
+well-set text, and controls that stay out of the way until you need them. Tap the middle of the page for
+controls, and tap the edges to turn the page.
 
-- **Releases:** each signed build on `main` is published as a release `v1.0.<run>` with the `.apk`
-  attached. This is the easiest way to download it on a phone.
-- **Artifacts:** open **Actions ▸ the run ▸ Artifacts ▸ PAPER-1.0.<run>**. This downloads a `.zip` that
-  contains the APK, and it's kept for 30 days.
 
-To install, open the APK on your phone and allow "Install unknown apps" for your browser or file manager
-when Android asks. Later builds install over the earlier one and keep your library, because they're
-signed with the same key and have a higher version number.
+## Features
 
-If you build before adding the secrets, you get a **debug** APK. That's fine for testing, but each debug
-build has a different key, so you must uninstall the old one before installing the next.
+### 📖 Reading
+- **EPUB** with true reflow: choose the font, size, weight, line and paragraph spacing, margins and alignment, with hyphenation
+- **PDF** exactly as published: single page, two-page spread or continuous scroll, with pinch and double-tap zoom
+- Page turns with a book flip, a slide, or no animation
+- Paper themes: **Pure White, Warm White, Ivory, Sepia, Dark**, plus an **E-Ink mode**
+- **Focus mode**, a **reading ruler**, and **read-aloud** using your device's text-to-speech
+- Two facing pages on tablets and wide screens
 
-## How the build works
+### অ Bangla, done right
+- Correct **যুক্তাক্ষর**, **কার** and **ফলা** with Bangla-capable fonts
+- Separate fonts for Bangla and English text in the same book
+- Import your own TTF/OTF fonts. PAPER reads each font's character map before it calls the font Bangla-capable
+- A typography preview screen to compare fonts side by side
 
-`build-apk.yml` runs on Ubuntu with Node 22 and Java 21. It:
-1. installs Capacitor (`package.json`),
-2. runs `npx cap add android` to generate the Android project (it isn't committed),
-3. generates icons and splash screens from `assets/` with `@capacitor/assets`,
-4. sets `versionCode` to the run number and `versionName` to `1.0.<run>`,
-5. runs `npx cap sync android` to copy `www/` and the plugins,
-6. runs `./gradlew assembleRelease`, then zipaligns and signs with `apksigner`, and verifies the result,
-7. uploads the artifact and creates a release.
+### ✍️ Highlights & notes
+- Six highlight colours, plus underline and strikethrough
+- Notes on any passage, bookmarks, table of contents and full-text search
+- One **Notes & Highlights** page across all your books, with export to **Markdown** or text
+- Highlights stay attached to the right words, even after you change the font or margins
 
-App ID: `com.paperink.reader` (in `capacitor.config.json`). **Don't change it after you've installed the app**,
-because Android treats a new ID as a different app.
+### 📚 Library
+- Continue reading, recently added, favourites, finished books and **collections**
+- Grid, list and **bookshelf** views, with search and sort
+- Covers and metadata read automatically from your books
+- **Reading statistics**: daily and weekly reading time, streaks and per-book totals
 
-## Updating the app
+### 🔒 Private by design
+- Works **offline**
+- **No account, no ads, no analytics**
+- Your books, notes and settings stay on your device
+- Back up and restore your library data (progress, highlights, collections) as a file
 
-Edit files in `www/` and push. That's all. Each push produces a new signed APK.
+## Download
 
-## Notes for the Android version
+Get the latest APK from **[Releases](../../releases/latest)**. Open it on your phone and allow
+"Install unknown apps" when Android asks.
 
-- Export (notes as Markdown/TXT, library backup) opens Android's **share sheet**, so you can save to
-  Files or Drive, or send by email. Apps can't download files the way a browser does.
-- The phone's **Back** button closes panels, then the open book, then returns Home, then exits.
-- Reading fonts (Literata, Noto Serif Bengali, etc.) load from Google Fonts the first time you're online.
-- Books are stored inside the app. Uninstalling deletes them, so use **Settings ▸ Back up library**.
+PAPER also runs as an installable web app in Chrome on desktop or Android.
+
+## Built with
+
+Vanilla JavaScript · IndexedDB · [pdf.js](https://mozilla.github.io/pdf.js/) · a custom EPUB engine ·
+[Capacitor](https://capacitorjs.com) for Android · GitHub Actions for automatic, signed builds
+
+## License
+
+[GPL-3.0](LICENSE). Reading fonts are under the SIL Open Font License. pdf.js is under Apache 2.0.
